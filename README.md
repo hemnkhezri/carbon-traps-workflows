@@ -78,3 +78,20 @@ moved into the folders above in a later commit; `git log --follow <file>` shows 
 ## Licence
 
 MIT (code). Results and documentation: CC BY 4.0.
+
+## Figures in the manuscript (JPDC version)
+
+| Manuscript | File in `figures/` | Script in `scripts/figures/` |
+|---|---|---|
+| Fig. 1 | `fig0_framework` | see `make_figures.py` |
+| Fig. 2 | `fig_real_trap` | see `make_figures.py` |
+| Fig. 3 | `fig_gate_method` | see `make_figures.py` |
+| Fig. 4 | `fig4_saving_vs_slack` | see `make_figures.py` |
+| Fig. 5 | `fig7_regions` | see `make_figures.py` |
+| Fig. 6 | `fig5_trap_rate` | see `make_figures.py` |
+| Fig. 7 | `fig_frontier` | see `make_figures.py` |
+| Fig. 8 | `fig6_deadline_tradeoff` | see `make_figures.py` |
+| Fig. 9 | `fig_platform` | `make_fig_platform.py` (all 1,600 jobs of the platform study) |
+
+The file names follow an earlier numbering. The flat-signal analysis behind Fig. 9a and Section 6.5 is
+`scripts/explore_flat_het_full.py` (runs) and `scripts/analyse_flat_full.py` (report: `reports/flat_timing_full.txt`).
