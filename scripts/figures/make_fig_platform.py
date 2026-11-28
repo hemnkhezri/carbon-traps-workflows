@@ -1,5 +1,5 @@
 """Fig. 9: (a) heterogeneous platform: emission saving of CA-LS+SG planned on a flat signal (mapping only), on the
-oracle and on model forecasts (exploratory subset, seed 30, 5 submissions per grid, all workflows, T and f);
+oracle and on model forecasts (exploratory, all 1,600 jobs of the platform study: seed 30, 20 submissions per grid, all workflows, T and f);
 (b) official schedulers on the homogeneous platform (generality extension): native objective vs emission saving."""
 import os, sys
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -11,7 +11,7 @@ import style
 from style import BLUE, INK, INK2, NEUTRAL, ORANGE, plt
 style.apply()
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.0, 2.6), gridspec_kw=dict(width_ratios=[1.25, 1]))
-H = pd.read_csv("results/hetero.csv"); FL = pd.read_csv("results/hetero_flat_explore.csv")
+H = pd.read_csv("results/hetero.csv"); FL = pd.read_csv("results/hetero_flat_full.csv")
 sys.path.insert(0, "."); from cwf.workflows import SPECS
 if FL.wf.dtype != object: FL["wf"] = FL.wf.map(lambda i: SPECS[int(i)][0])
 k = ["region", "f", "T", "t0", "wf"]
@@ -40,4 +40,4 @@ a2.axhline(0, color=INK, lw=0.8); a2.set_xticks(X, [t for _, t in tools]); a2.se
 a2.legend(loc="upper right", fontsize=7, handlelength=1.4)
 a2.set_title("(b) Official schedulers", loc="left", fontweight="bold")
 fig.tight_layout(w_pad=1.5)
-fig.savefig("figures/fig_platform.png", dpi=400, bbox_inches="tight"); fig.savefig("figures/fig_platform.pdf", bbox_inches="tight")
+fig.savefig("figures/fig_platform.png", dpi=1000, bbox_inches="tight"); fig.savefig("figures/fig_platform.pdf", bbox_inches="tight")
